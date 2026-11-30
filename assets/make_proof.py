@@ -22,7 +22,7 @@ W, H = 480, 112
 TILES = [
     ("proof-anthropic", "PAID BOUNTY", "Anthropic", "security report, paid"),
     ("proof-mongodb", "PAID BOUNTY", "MongoDB", "security report, resolved and paid"),
-    ("proof-multipass", "PUBLISHED ADVISORY", "Canonical Multipass", "GHSA-pp54-9c8c-vp5g · credited reporter"),
+    ("proof-multipass", "PUBLISHED ADVISORY", "Canonical Multipass", "GHSA-pp54-9c8c-vp5g · CVE-2026-139952 · credited reporter"),
     ("proof-crun", "MERGED UPSTREAM", "containers/crun", "PR #2166 · OCI runtime used by Podman"),
     ("proof-arxiv", "CREDITED REVIEWER", "arXiv 2607.18347", "agentic commerce reference architecture"),
     ("proof-verba", "CO-AUTHOR", "When AI Acts for the Company", "essay with Dimitrios S. Sfyris · Verba, Oct 2026"),
