@@ -78,7 +78,9 @@ BRIEF_SUB = "The model holds the conversation. Tested code makes every decision 
 BRIEF_BODY = ("I build retrieval, agents, MCP servers, voice, automation and data pipelines with that one rule at the "
               "center. The flagships ship deterministic test suites that need no API key and show captured output from "
               "real runs, and every README is honest about the trade-offs. My client work is under NDA and stays "
-              "private; these public projects are built to the same standard.")
+              "private; these public projects are built to the same standard. I also do security research: paid bounties "
+              "from Anthropic and MongoDB, and a published Canonical security advisory (Multipass, CVE-2026-139952) "
+              "that credits me as reporter.")
 BRIEF_OPEN = "OPEN TO FREELANCE AND CONTRACT WORK"
 BRIEF_SITE = "VINIMABREU.DEV"
 

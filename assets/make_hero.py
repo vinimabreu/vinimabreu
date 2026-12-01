@@ -54,7 +54,7 @@ def main() -> None:
     alt = re.search(r'aria-label="([^"]*)"', console).group(1)
     rule = re.search(r'aria-label="([^"]*)"', brief).group(1)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {y:.0f}" role="img" '
-           f'aria-label="Vinicius Pereira, AI engineer: AI systems that are grounded, tested, and honest. {rule} {alt}">\n'
+           f'aria-label="Vinicius Pereira, AI engineer and security researcher: AI systems that are grounded, tested, and honest. {rule} {alt}">\n'
            f'  <rect x="1" y="1" width="{W - 2}" height="{y - 2:.0f}" rx="16" fill="{GROUND}" stroke="#26313D"/>\n  '
            + "\n  ".join(parts) + "\n</svg>\n")
     (HERE / "hero.svg").write_text(svg, encoding="utf-8")

@@ -136,11 +136,21 @@ def readouts(data: dict) -> str:
 
 
 def cadence(data: dict) -> str:
-    """Launches per month, from each repo's creation date: one bar per month."""
+    """Launches per month, from each repo's creation date: one bar per month, empty months included."""
     counts: dict[str, int] = {}
     for p in data["projects"]:
         counts[p["created"][:7]] = counts.get(p["created"][:7], 0) + 1
-    months = sorted(counts)
+    # every month from the first launch to the latest, so a month with none shows as 0 instead of vanishing;
+    # the last nine at most, which is what fits beside the readouts
+    first, last_m = min(counts), max(counts)
+    y, m = int(first[:4]), int(first[5:])
+    months = []
+    while f"{y:04d}-{m:02d}" <= last_m:
+        key = f"{y:04d}-{m:02d}"
+        counts.setdefault(key, 0)
+        months.append(key)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    months = months[-9:]
     x0, y_base, bar_w, gap, max_h = 640, 432, 34, 18, 52
     top = max(counts.values())
     parts = [f'<text x="480" y="{y_base - 18}" font-family="{MONO}" font-size="11" fill="{C["muted"]}" letter-spacing="2">LAUNCHES / MONTH</text>']

@@ -71,13 +71,13 @@ def divider() -> str:
 
 def header() -> str:
     w, h = 1200, 230
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Vinicius Pereira. AI systems that are grounded, tested, and honest.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Vinicius Pereira, AI engineer and security researcher. AI systems that are grounded, tested, and honest.">
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
   </defs>
   <rect width="{w}" height="{h}" rx="14" fill="{C['ground']}"/>
   <rect width="{w}" height="{h}" rx="14" fill="url(#grid)"/>
-  <text x="{w / 2}" y="62" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{C['muted']}" letter-spacing="4" font-weight="700">VINIMABREU · AI ENGINEER</text>
+  <text x="{w / 2}" y="62" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{C['muted']}" letter-spacing="4" font-weight="700">VINIMABREU · AI ENGINEER · SECURITY RESEARCHER</text>
   <text x="{w / 2}" y="136" text-anchor="middle" font-family="{SANS}" font-size="64" font-weight="700" fill="{C['amber']}" letter-spacing="-1.5">Vinicius Pereira</text>
   <text x="{w / 2}" y="178" text-anchor="middle" font-family="{MONO}" font-size="17" fill="{C['text']}">AI systems that are grounded, tested, and honest</text>
   <line x1="56" y1="200" x2="{w - 56}" y2="200" stroke="{C['hair2']}"/>
