@@ -3,8 +3,10 @@
     python3 assets/collect_telemetry.py && python3 assets/make_console.py
 
 Same palette and type as vinimabreu.dev. Each repo is a blip on the radar: the
-closer to the centre, the more recently it launched. Amber is kept for project
-names only. Everything is drawn in place from the first frame; the only motion is
+closer to the centre, the more recently it launched (square-root scale, so the
+last weeks get room instead of piling on the centre; the rings use the same scale).
+The flagships carry their names, and so does every launch of the last 30 days.
+Amber is kept for project names only. Everything is drawn in place from the first frame; the only motion is
 the sweep and the ticker, so a static capture never shows an empty panel. Plain SVG
 with SMIL, no script and no external font, so GitHub serves it as-is.
 """
@@ -48,16 +50,34 @@ def clip(text: str, n: int) -> str:
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
+RECENT_DAYS = 30
+RECENT_MAX = 6
+
+
+def label_box(x: float, y: float, name: str) -> tuple[float, float, float, float]:
+    """Where a blip's name lands: right of the blip on the right half, left of it on the left half."""
+    w = len(name) * 10.5 * 0.6
+    x0 = x + 9 if x >= CX else x - 9 - w
+    return (x0 - 2, y - 6.5, x0 + w + 2, y + 7.5)
+
+
+def overlaps(a: tuple, b: tuple) -> bool:
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
 def radar(data: dict) -> str:
     today = date.fromisoformat(data["collected"])
     projects = data["projects"]
     oldest = max((today - date.fromisoformat(p["created"])).days for p in projects) or 1
+
+    def radius(days: float) -> float:
+        return 18 + (R - 26) * math.sqrt(min(1.0, days / oldest))
     parts = [
         f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="{C["panel"]}" stroke="{C["hair2"]}"/>',
     ]
     # rings at one, three and six months
     for days, label in ((30, "1 MO"), (91, "3 MO"), (182, "6 MO")):
-        r = R * min(1, days / oldest)
+        r = radius(days)
         parts.append(f'<circle cx="{CX}" cy="{CY}" r="{r:.1f}" fill="none" stroke="{C["hair"]}" stroke-dasharray="2 4"/>')
         parts.append(f'<text x="{CX + r - 4:.1f}" y="{CY + 13}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{C["muted"]}" letter-spacing="1">{label}</text>')
     parts.append(f'<line x1="{CX - R}" y1="{CY}" x2="{CX + R}" y2="{CY}" stroke="{C["hair"]}"/>')
@@ -79,23 +99,51 @@ def radar(data: dict) -> str:
     # the rest spread by the golden angle in launch order
     golden = 137.508
     bearings = {name: 15 + 60 * k for k, name in enumerate(data["flagships"])}
+    age_of = {p["name"]: (today - date.fromisoformat(p["created"])).days for p in projects}
+
+    def spot(name: str, deg: float) -> tuple[float, float]:
+        a = math.radians(deg - 90)
+        r = radius(age_of[name])
+        return CX + r * math.cos(a), CY + r * math.sin(a)
+
+    # what a recent launch's name must not cover: flagship blips and names, the ring labels, the centre
+    taken = [(CX - 6, CY - 6, CX + 6, CY + 6)]
+    for days in (30, 91, 182):
+        r = radius(days)
+        taken.append((CX + r - 32, CY + 4, CX + r - 2, CY + 16))
+    for name in data["flagships"]:
+        if name in age_of:
+            x, y = spot(name, bearings[name])
+            taken += [(x - 8, y - 8, x + 8, y + 8), label_box(x, y, name)]
+    # each launch of the last 30 days gets the first bearing where its blip and name fit
+    recent = [p["name"] for p in projects if p["name"] not in bearings
+              and age_of[p["name"]] <= RECENT_DAYS][:RECENT_MAX]
+    for name in recent:
+        for deg in [45, 165, 225, 345, 285, 105] + list(range(0, 360, 10)):
+            x, y = spot(name, deg)
+            box, dot = label_box(x, y, name), (x - 8, y - 8, x + 8, y + 8)
+            if box[0] >= 22 and box[2] <= 470 and not any(overlaps(box, t) or overlaps(dot, t) for t in taken):
+                break
+        bearings[name] = deg
+        taken += [dot, box]
     labels = []
     for i, p in enumerate(projects):
         age = (today - date.fromisoformat(p["created"])).days
-        r = 18 + (R - 26) * (age / oldest)
+        r = radius(age)
         deg = bearings.get(p["name"], (i * golden) % 360)   # 0 = up, clockwise, like the sweep
         a = math.radians(deg - 90)
         x, y = CX + r * math.cos(a), CY + r * math.sin(a)
         flagship = p["name"] in data["flagships"]
-        colour = C["amber"] if flagship else C["text"]
-        size = 3.6 if flagship else 2.2
+        new = p["name"] in recent
+        colour = C["amber"] if flagship else C["white"] if new else C["text"]
+        size = 3.6 if flagship else 3.0 if new else 2.2
         begin = SWEEP * deg / 360
         glow = (f'<animate attributeName="opacity" values="1;0.35;0.35" keyTimes="0;0.55;1" dur="{SWEEP:g}s" '
                 f'begin="{begin:.2f}s" repeatCount="indefinite"/>')
         parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size}" fill="{colour}" opacity="0.35">{glow}</circle>')
-        if flagship:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size + 4}" fill="none" stroke="{C["amber"]}" '
-                         f'stroke-width="0.8" opacity="0.5"/>')
+        if flagship or new:
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size + 4}" fill="none" '
+                         f'stroke="{C["amber"] if flagship else C["soft"]}" stroke-width="0.8" opacity="0.5"/>')
             anchor = "start" if x >= CX else "end"
             dx = 9 if x >= CX else -9
             labels.append(f'<text x="{x + dx:.1f}" y="{y + 3.5:.1f}" text-anchor="{anchor}" font-family="{MONO}" '
