@@ -36,6 +36,13 @@
  },
  {
   "section": "agents",
+  "name": "argv-gate",
+  "url": "https://github.com/vinimabreu/argv-gate",
+  "desc": "A deny-by-default PreToolUse gate for Claude Code in one std-only binary, a drop-in for switchboard's Python gate.",
+  "slug": "argv-gate"
+ },
+ {
+  "section": "agents",
   "name": "switchboard",
   "url": "https://github.com/vinimabreu/switchboard",
   "desc": "A Claude Code back office: three markdown specialists, handoffs on disk, and a gate on every tool call",

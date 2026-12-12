@@ -1,4 +1,4 @@
-<a href="https://vinimabreu.dev"><img src="assets/hero.svg" width="100%" alt="Vinicius Pereira, AI engineer and security researcher: AI systems that are grounded, tested, and honest. The model proposes, the code disposes. The model holds the conversation. Tested code makes every decision that matters. I build retrieval, agents, MCP servers, voice, automation and data pipelines with that one rule at the center. The flagships ship deterministic test suites that need no API key and show captured output from real runs, and every README is honest about the trade-offs. My client work is under NDA and stays private; these public projects are built to the same standard. I also do security research: paid bounties from Anthropic and MongoDB, and a published Canonical security advisory (Multipass, CVE-2026-139952) that credits me as reporter. Open to freelance and contract work: vinimabreu.dev. Live status: 49 public repos on a radar by launch date, the six flagships with their tests and CI state, last launch callproof"></a>
+<a href="https://vinimabreu.dev"><img src="assets/hero.svg" width="100%" alt="Vinicius Pereira, AI engineer and security researcher: AI systems that are grounded, tested, and honest. The model proposes, the code disposes. The model holds the conversation. Tested code makes every decision that matters. I build retrieval, agents, MCP servers, voice, automation and data pipelines with that one rule at the center. The flagships ship deterministic test suites that need no API key and show captured output from real runs, and every README is honest about the trade-offs. My client work is under NDA and stays private; these public projects are built to the same standard. I also do security research: paid bounties from Anthropic and MongoDB, and a published Canonical security advisory (Multipass, CVE-2026-139952) that credits me as reporter. Open to freelance and contract work: vinimabreu.dev. Live status: 50 public repos on a radar by launch date, the six flagships with their tests and CI state, last launch argv-gate"></a>
 
 <p align="center">
   <a href="#proof"><img src="assets/nav-proof.svg" alt="Proof" height="30"></a>
@@ -103,7 +103,7 @@ Static triage for what a stranger sends: a zip of "requirements", a repository f
 ## Projects
 
 <details>
-<summary><b>41 more public projects</b>, by area: retrieval, agents, automation, evaluation and data</summary>
+<summary><b>42 more public projects</b>, by area: retrieval, agents, automation, evaluation and data</summary>
 
 **Retrieval and RAG** · *Citations you can click, an honest "I don't know", retrieval quality that is measured rather than assumed, and a fence between customers that a ranking cannot climb over.*
 
@@ -135,6 +135,7 @@ A small, working RAG API on FastAPI, Chroma, and Claude. The clean baseline.
 
 **Agents and tools** · *Agents that can only do what their tool layer allows.*
 
+<a href="https://github.com/vinimabreu/argv-gate"><img src="assets/row-argv-gate.svg" width="100%" alt="argv-gate: A deny-by-default PreToolUse gate for Claude Code in one std-only binary, a drop-in for switchboard&#39;s Python gate."></a>
 <a href="https://github.com/vinimabreu/switchboard"><img src="assets/row-switchboard.svg" width="100%" alt="switchboard: A Claude Code back office: three markdown specialists, handoffs on disk, and a gate on every tool call"></a>
 <a href="https://github.com/vinimabreu/ofrenda"><img src="assets/row-ofrenda.svg" width="100%" alt="ofrenda: An ofrenda for the people whose code still runs: one card per person, the words by a local Gemma, every quote checked against git"></a>
 <a href="https://github.com/vinimabreu/ghostsubs"><img src="assets/row-ghostsubs.svg" width="100%" alt="ghostsubs: Finds recurring charges in bank and card CSV exports: each descriptor named by a local Gemma, every name checked by code"></a>
@@ -148,7 +149,10 @@ A small, working RAG API on FastAPI, Chroma, and Claude. The clean baseline.
 <a href="https://github.com/vinimabreu/mcp-listings"><img src="assets/row-mcp-listings.svg" width="100%" alt="mcp-listings: An MCP (Model Context Protocol) server exposing a property-listings dataset to Claude as typed tools"></a>
 
 <details>
-<summary>Notes on these 11</summary>
+<summary>Notes on these 12</summary>
+
+**[argv-gate](https://github.com/vinimabreu/argv-gate)**<br>
+switchboard's PreToolUse gate rebuilt as one Rust binary with no crates: its own JSON, TOML, SHA-256 and shell-quoting readers, each tested against Python's, and a drop-in on the same rules and state files. Every command the gate allows runs through real bash and zsh with printf in place of Python, and the arguments the script would receive are compared with the ones the gate logged: 0 divergences with default options, and two zsh options that read some commands differently, now refused. 91 tests, no dependencies, CI on Linux and macOS, and it starts about 9x faster than the Python gate. [Write-up](https://dev.to/vinimabreu/the-argv-my-gate-logs-is-a-claim-so-bash-and-zsh-get-to-check-it-41ap).
 
 **[switchboard](https://github.com/vinimabreu/switchboard)**<br>
 A back office on Claude Code: one dispatcher and three specialist agents written as markdown, with every handoff saved on disk, so a new session with no memory of the last one reads the inbox and picks up the work where it stopped. A PreToolUse hook decides every tool call in code, for the dispatcher and for every specialist, whatever the model writes: a payment stops until a person approves that exact invoice and amount, once, and a kill switch denies every call from every agent. 61 tests, standard library only, CI on Linux and macOS for Python 3.11 to 3.13. [Write-up](https://dev.to/vinimabreu/pythons-shlex-read-a-comment-where-bash-read-a-payment-4apo).
