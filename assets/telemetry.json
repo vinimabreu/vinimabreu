@@ -1,10 +1,10 @@
 {
- "collected": "2026-12-14",
+ "collected": "2026-12-15",
  "projects": [
   {
    "name": "argv-gate",
    "created": "2026-12-12",
-   "pushed": "2026-12-13",
+   "pushed": "2026-12-15",
    "description": "A deny-by-default PreToolUse gate for Claude Code in one std-only binary, a drop-in for switchboard's Python gate.",
    "tests": 91
   },
@@ -346,7 +346,7 @@
   {
    "name": "bcb-data-pipeline",
    "created": "2026-04-28",
-   "pushed": "2026-12-13",
+   "pushed": "2026-12-15",
    "description": "Daily ETL of Brazilian macroeconomic indicators (Selic, IPCA, FX) from the BCB SGS API. Python + pandas + GitHub Actions.",
    "tests": null
   },
