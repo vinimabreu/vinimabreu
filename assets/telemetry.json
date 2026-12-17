@@ -2,6 +2,13 @@
  "collected": "2026-12-17",
  "projects": [
   {
+   "name": "rosterline",
+   "created": "2026-12-17",
+   "pushed": "2026-12-17",
+   "description": "Shift scheduling in TypeScript: Postgres row-level security, Stripe test-mode billing, and an assistant whose answers are checked against the schedule",
+   "tests": null
+  },
+  {
    "name": "argv-gate",
    "created": "2026-12-12",
    "pushed": "2026-12-15",
@@ -358,11 +365,11 @@
    "tests": null
   }
  ],
- "project_count": 50,
+ "project_count": 51,
  "tests_total": 5104,
  "repos_with_tests": 29,
- "last_launch": "argv-gate",
- "last_launch_date": "2026-12-12",
+ "last_launch": "rosterline",
+ "last_launch_date": "2026-12-17",
  "articles_published": 35,
  "latest_article": {
   "title": "The argv my gate logs is a claim, so bash and zsh get to check it",
