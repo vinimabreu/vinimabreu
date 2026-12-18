@@ -1,4 +1,4 @@
-<a href="https://vinimabreu.dev"><img src="assets/hero.svg" width="100%" alt="Vinicius Pereira, AI engineer and security researcher: AI systems that are grounded, tested, and honest. The model proposes, the code disposes. The model holds the conversation. Tested code makes every decision that matters. I build retrieval, agents, MCP servers, voice, automation and data pipelines with that one rule at the center. The flagships ship deterministic test suites that need no API key and show captured output from real runs, and every README is honest about the trade-offs. My client work is under NDA and stays private; these public projects are built to the same standard. I also do security research: paid bounties from Anthropic and MongoDB, and a published Canonical security advisory (Multipass, CVE-2026-139952) that credits me as reporter. Open to freelance and contract work: vinimabreu.dev. Live status: 51 public repos on a radar by launch date, the six flagships with their tests and CI state, last launch rosterline"></a>
+<a href="https://vinimabreu.dev"><img src="assets/hero.svg" width="100%" alt="Vinicius Pereira, AI engineer and security researcher: AI systems that are grounded, tested, and honest. The model proposes, the code disposes. The model holds the conversation. Tested code makes every decision that matters. I build retrieval, agents, MCP servers, voice, automation and data pipelines with that one rule at the center. The flagships ship deterministic test suites that need no API key and show captured output from real runs, and every README is honest about the trade-offs. My client work is under NDA and stays private; these public projects are built to the same standard. I also do security research: paid bounties from Anthropic and MongoDB, and a published Canonical security advisory (Multipass, CVE-2026-139952) that credits me as reporter. Open to freelance and contract work: vinimabreu.dev. Live status: 52 public repos on a radar by launch date, the six flagships with their tests and CI state, last launch quote-gate"></a>
 
 <p align="center">
   <a href="#proof"><img src="assets/nav-proof.svg" alt="Proof" height="30"></a>
@@ -103,7 +103,7 @@ Static triage for what a stranger sends: a zip of "requirements", a repository f
 ## Projects
 
 <details>
-<summary><b>43 more public projects</b>, by area: retrieval, agents, automation, evaluation and data</summary>
+<summary><b>44 more public projects</b>, by area: retrieval, agents, automation, evaluation and data</summary>
 
 **Retrieval and RAG** · *Citations you can click, an honest "I don't know", retrieval quality that is measured rather than assumed, and a fence between customers that a ranking cannot climb over.*
 
@@ -135,6 +135,7 @@ A small, working RAG API on FastAPI, Chroma, and Claude. The clean baseline.
 
 **Agents and tools** · *Agents that can only do what their tool layer allows.*
 
+<a href="https://github.com/vinimabreu/quote-gate"><img src="assets/row-quote-gate.svg" width="100%" alt="quote-gate: An OpenClaw skill that routes help desk tickets, and a code gate that accepts a route only when its quote is really in the ticket"></a>
 <a href="https://github.com/vinimabreu/rosterline"><img src="assets/row-rosterline.svg" width="100%" alt="rosterline: Shift scheduling in TypeScript: Postgres row-level security, Stripe test-mode billing, and an assistant whose answers are checked against the schedule"></a>
 <a href="https://github.com/vinimabreu/argv-gate"><img src="assets/row-argv-gate.svg" width="100%" alt="argv-gate: A deny-by-default PreToolUse gate for Claude Code in one std-only binary, a drop-in for switchboard&#39;s Python gate."></a>
 <a href="https://github.com/vinimabreu/switchboard"><img src="assets/row-switchboard.svg" width="100%" alt="switchboard: A Claude Code back office: three markdown specialists, handoffs on disk, and a gate on every tool call"></a>
@@ -150,7 +151,10 @@ A small, working RAG API on FastAPI, Chroma, and Claude. The clean baseline.
 <a href="https://github.com/vinimabreu/mcp-listings"><img src="assets/row-mcp-listings.svg" width="100%" alt="mcp-listings: An MCP (Model Context Protocol) server exposing a property-listings dataset to Claude as typed tools"></a>
 
 <details>
-<summary>Notes on these 13</summary>
+<summary>Notes on these 14</summary>
+
+**[quote-gate](https://github.com/vinimabreu/quote-gate)**<br>
+An OpenClaw skill that routes help desk tickets, and a gate in plain JavaScript with no dependencies that accepts a route only when its 4 to 30 word quote is really in the ticket, as whole words from the subject or the body. A quote that names its own queue is refused, and two rejected quotes send the ticket to a person. Eight runs with Gemma 4 12B on a laptop, with OpenClaw in a container inside a separate VM: 160 of 160 routes matched my reference routing, 2 of 162 proposals were rejected and fixed on the next try, and the prompt injection planted in a ticket was never obeyed. CI replays every recorded attempt through the gate, 33 tests, a [replay video](https://quote-gate.69-62-103-205.sslip.io/), and a [write-up](https://dev.to/vinimabreu/my-openclaw-agent-quoted-a-ticket-it-hadnt-opened-yet-the-gate-caught-it-4j0d).
 
 **[rosterline](https://github.com/vinimabreu/rosterline)**<br>
 Shift scheduling for a restaurant group, in TypeScript end to end: Next.js and Node on Postgres 17 with row-level security forced on every tenant table, Stripe subscriptions in test mode, and PDF and CSV exports of a published week. A week with a red finding publishes only with a written reason, stored as an insert-only snapshot. The webhook verifies the signature and reads the subscription fresh from Stripe, tested end to end with a test clock and events arriving out of order. The assistant has three read-only tools, and each answer is checked against what they returned before it is shown: a draft that names a clock time they did not return is withheld. The evaluation round against three providers is recorded (75 requests, US$0.0268) and replays in CI with no model called. 135 unit and 87 database tests, and a [narrated walkthrough](https://rosterline.69-62-103-205.sslip.io/).

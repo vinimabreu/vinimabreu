@@ -36,6 +36,13 @@
  },
  {
   "section": "agents",
+  "name": "quote-gate",
+  "url": "https://github.com/vinimabreu/quote-gate",
+  "desc": "An OpenClaw skill that routes help desk tickets, and a code gate that accepts a route only when its quote is really in the ticket",
+  "slug": "quote-gate"
+ },
+ {
+  "section": "agents",
   "name": "rosterline",
   "url": "https://github.com/vinimabreu/rosterline",
   "desc": "Shift scheduling in TypeScript: Postgres row-level security, Stripe test-mode billing, and an assistant whose answers are checked against the schedule",
