@@ -2,6 +2,13 @@
  "collected": "2026-12-18",
  "projects": [
   {
+   "name": "quote-gate",
+   "created": "2026-12-18",
+   "pushed": "2026-12-18",
+   "description": "OpenClaw skill that routes help desk tickets, with a code gate that accepts a route only when its quote is really in the ticket.",
+   "tests": 33
+  },
+  {
    "name": "rosterline",
    "created": "2026-12-17",
    "pushed": "2026-12-18",
@@ -365,16 +372,16 @@
    "tests": null
   }
  ],
- "project_count": 51,
- "tests_total": 5104,
- "repos_with_tests": 29,
- "last_launch": "rosterline",
- "last_launch_date": "2026-12-17",
- "articles_published": 36,
+ "project_count": 52,
+ "tests_total": 5137,
+ "repos_with_tests": 30,
+ "last_launch": "quote-gate",
+ "last_launch_date": "2026-12-18",
+ "articles_published": 38,
  "latest_article": {
-  "title": "My grounding check passed a wrong answer. Every name and number in it was real.",
+  "title": "My OpenClaw agent quoted a ticket it hadn't opened yet. The gate caught it.",
   "date": "2026-12-18",
-  "url": "https://dev.to/vinimabreu/my-grounding-check-passed-a-wrong-answer-every-name-and-number-in-it-was-real-37p2"
+  "url": "https://dev.to/vinimabreu/my-openclaw-agent-quoted-a-ticket-it-hadnt-opened-yet-the-gate-caught-it-4j0d"
  },
  "flagships": [
   "revenue-loop",
