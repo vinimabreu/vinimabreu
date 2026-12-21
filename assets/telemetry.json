@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-18",
+ "collected": "2026-12-21",
  "projects": [
   {
    "name": "quote-gate",
@@ -360,7 +360,7 @@
   {
    "name": "bcb-data-pipeline",
    "created": "2026-04-28",
-   "pushed": "2026-12-18",
+   "pushed": "2026-12-21",
    "description": "Daily ETL of Brazilian macroeconomic indicators (Selic, IPCA, FX) from the BCB SGS API. Python + pandas + GitHub Actions.",
    "tests": null
   },
