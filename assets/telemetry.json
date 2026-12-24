@@ -1,17 +1,17 @@
 {
- "collected": "2026-12-23",
+ "collected": "2026-12-24",
  "projects": [
   {
    "name": "quote-gate",
    "created": "2026-12-18",
-   "pushed": "2026-12-23",
+   "pushed": "2026-12-24",
    "description": "OpenClaw skill that routes help desk tickets, with a code gate that accepts a route only when its quote is really in the ticket.",
-   "tests": 40
+   "tests": 42
   },
   {
    "name": "rosterline",
    "created": "2026-12-17",
-   "pushed": "2026-12-18",
+   "pushed": "2026-12-24",
    "description": "Shift scheduling in TypeScript: Postgres row-level security, Stripe test-mode billing, and an assistant whose answers are checked against the schedule",
    "tests": null
   },
@@ -360,7 +360,7 @@
   {
    "name": "bcb-data-pipeline",
    "created": "2026-04-28",
-   "pushed": "2026-12-23",
+   "pushed": "2026-12-24",
    "description": "Daily ETL of Brazilian macroeconomic indicators (Selic, IPCA, FX) from the BCB SGS API. Python + pandas + GitHub Actions.",
    "tests": null
   },
@@ -373,7 +373,7 @@
   }
  ],
  "project_count": 52,
- "tests_total": 5144,
+ "tests_total": 5146,
  "repos_with_tests": 30,
  "last_launch": "quote-gate",
  "last_launch_date": "2026-12-18",
