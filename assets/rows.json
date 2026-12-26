@@ -36,6 +36,13 @@
  },
  {
   "section": "agents",
+  "name": "counter-clerk",
+  "url": "https://github.com/vinimabreu/counter-clerk",
+  "desc": "An AI agent that works a shop's counter by chat, email and web form, and can ask for a refund that only a person can approve",
+  "slug": "counter-clerk"
+ },
+ {
+  "section": "agents",
   "name": "quote-gate",
   "url": "https://github.com/vinimabreu/quote-gate",
   "desc": "An OpenClaw skill that routes help desk tickets, and a code gate that accepts a route only when its quote is really in the ticket",

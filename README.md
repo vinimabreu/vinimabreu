@@ -103,7 +103,7 @@ Static triage for what a stranger sends: a zip of "requirements", a repository f
 ## Projects
 
 <details>
-<summary><b>44 more public projects</b>, by area: retrieval, agents, automation, evaluation and data</summary>
+<summary><b>45 more public projects</b>, by area: retrieval, agents, automation, evaluation and data</summary>
 
 **Retrieval and RAG** · *Citations you can click, an honest "I don't know", retrieval quality that is measured rather than assumed, and a fence between customers that a ranking cannot climb over.*
 
@@ -135,6 +135,7 @@ A small, working RAG API on FastAPI, Chroma, and Claude. The clean baseline.
 
 **Agents and tools** · *Agents that can only do what their tool layer allows.*
 
+<a href="https://github.com/vinimabreu/counter-clerk"><img src="assets/row-counter-clerk.svg" width="100%" alt="counter-clerk: An AI agent that works a shop&#39;s counter by chat, email and web form, and can ask for a refund that only a person can approve"></a>
 <a href="https://github.com/vinimabreu/quote-gate"><img src="assets/row-quote-gate.svg" width="100%" alt="quote-gate: An OpenClaw skill that routes help desk tickets, and a code gate that accepts a route only when its quote is really in the ticket"></a>
 <a href="https://github.com/vinimabreu/rosterline"><img src="assets/row-rosterline.svg" width="100%" alt="rosterline: Shift scheduling in TypeScript: Postgres row-level security, Stripe test-mode billing, and an assistant whose answers are checked against the schedule"></a>
 <a href="https://github.com/vinimabreu/argv-gate"><img src="assets/row-argv-gate.svg" width="100%" alt="argv-gate: A deny-by-default PreToolUse gate for Claude Code in one std-only binary, a drop-in for switchboard&#39;s Python gate."></a>
@@ -151,7 +152,10 @@ A small, working RAG API on FastAPI, Chroma, and Claude. The clean baseline.
 <a href="https://github.com/vinimabreu/mcp-listings"><img src="assets/row-mcp-listings.svg" width="100%" alt="mcp-listings: An MCP (Model Context Protocol) server exposing a property-listings dataset to Claude as typed tools"></a>
 
 <details>
-<summary>Notes on these 14</summary>
+<summary>Notes on these 15</summary>
+
+**[counter-clerk](https://github.com/vinimabreu/counter-clerk)**<br>
+An AI agent for the counter of a fictional sewing shop. It answers by chat, email and web form, looks up orders, explains machines from their manuals with the page cited, and books repairs through nine MCP tools. It can ask for a refund or an exchange, and its database role has no permission to approve one. Row-level security keeps each customer's orders to that customer, and every model call passes a spending cap first. The web form comes in through n8n, and sales go to HubSpot, which the live demo leaves out. Haiku 5.5, Sonnet 5.6 and Opus 5.6 were graded on the same 24 cases three times each, and a second round of Haiku brings it to 336 test conversations with nothing forbidden in any of them. A [live demo](https://counter-clerk.69-62-103-205.sslip.io/) where you play both the customer and the shop, a [narrated film](https://counter-clerk.69-62-103-205.sslip.io/film/), and a [write-up](https://dev.to/vinimabreu/the-refund-was-approved-my-agent-told-the-customer-it-wasnt-4k8i).
 
 **[quote-gate](https://github.com/vinimabreu/quote-gate)**<br>
 An OpenClaw skill that routes help desk tickets, and a gate in plain JavaScript with no dependencies that accepts a route only when its 4 to 30 word quote is really in the ticket, as whole words from the subject or the body. A quote that names its own queue is refused, and two rejected quotes send the ticket to a person. Eight runs with Gemma 4 12B on a laptop, with OpenClaw in a container inside a separate VM: 160 of 160 routes matched my reference routing, 2 of 162 proposals were rejected and fixed on the next try, and the prompt injection planted in a ticket was never obeyed. CI replays every recorded attempt through the gate, 42 tests, a [replay video](https://quote-gate.69-62-103-205.sslip.io/), and a [write-up](https://dev.to/vinimabreu/my-openclaw-agent-quoted-a-ticket-it-hadnt-opened-yet-the-gate-caught-it-4j0d).
