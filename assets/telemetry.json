@@ -1,17 +1,24 @@
 {
- "collected": "2026-12-25",
+ "collected": "2026-12-28",
  "projects": [
+  {
+   "name": "counter-clerk",
+   "created": "2026-12-26",
+   "pushed": "2026-12-26",
+   "description": "An AI agent that works a shop's counter by chat, email and web form: it looks up orders, cites manuals, books repairs, and can ask for a refund that only a person can approve",
+   "tests": null
+  },
   {
    "name": "quote-gate",
    "created": "2026-12-18",
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-27",
    "description": "OpenClaw skill that routes help desk tickets, with a code gate that accepts a route only when its quote is really in the ticket.",
-   "tests": 42
+   "tests": 43
   },
   {
    "name": "rosterline",
    "created": "2026-12-17",
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-26",
    "description": "Shift scheduling in TypeScript: Postgres row-level security, Stripe test-mode billing, and an assistant whose answers are checked against the schedule",
    "tests": null
   },
@@ -360,7 +367,7 @@
   {
    "name": "bcb-data-pipeline",
    "created": "2026-04-28",
-   "pushed": "2026-12-25",
+   "pushed": "2026-12-28",
    "description": "Daily ETL of Brazilian macroeconomic indicators (Selic, IPCA, FX) from the BCB SGS API. Python + pandas + GitHub Actions.",
    "tests": null
   },
@@ -372,16 +379,16 @@
    "tests": null
   }
  ],
- "project_count": 52,
- "tests_total": 5146,
+ "project_count": 53,
+ "tests_total": 5147,
  "repos_with_tests": 30,
- "last_launch": "quote-gate",
- "last_launch_date": "2026-12-18",
- "articles_published": 38,
+ "last_launch": "counter-clerk",
+ "last_launch_date": "2026-12-26",
+ "articles_published": 39,
  "latest_article": {
-  "title": "My OpenClaw agent quoted a ticket it hadn't opened yet. The gate caught it.",
-  "date": "2026-12-18",
-  "url": "https://dev.to/vinimabreu/my-openclaw-agent-quoted-a-ticket-it-hadnt-opened-yet-the-gate-caught-it-4j0d"
+  "title": "The refund was approved. My agent told the customer it wasn't.",
+  "date": "2026-12-26",
+  "url": "https://dev.to/vinimabreu/the-refund-was-approved-my-agent-told-the-customer-it-wasnt-4k8i"
  },
  "flagships": [
   "revenue-loop",
