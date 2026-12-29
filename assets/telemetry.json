@@ -1,10 +1,10 @@
 {
- "collected": "2026-12-28",
+ "collected": "2026-12-29",
  "projects": [
   {
    "name": "counter-clerk",
    "created": "2026-12-26",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-28",
    "description": "An AI agent that works a shop's counter by chat, email and web form: it looks up orders, cites manuals, books repairs, and can ask for a refund that only a person can approve",
    "tests": null
   },
@@ -367,7 +367,7 @@
   {
    "name": "bcb-data-pipeline",
    "created": "2026-04-28",
-   "pushed": "2026-12-28",
+   "pushed": "2026-12-29",
    "description": "Daily ETL of Brazilian macroeconomic indicators (Selic, IPCA, FX) from the BCB SGS API. Python + pandas + GitHub Actions.",
    "tests": null
   },
